@@ -1,0 +1,50 @@
+/*
+  Visitor token layer — additive only.
+  Values are mirrored from the established palette in src/index.css so the
+  visitor reads as the same house, on paper instead of candlelight.
+  Nothing global is redefined; every name is prefixed --v-.
+*/
+
+:root {
+  /* paper & ink */
+  --v-paper: #f6f1e6;
+  --v-paper-2: #efe7d7;
+  --v-paper-3: #e8ddc9;
+  --v-ink: #17130f;
+  --v-ink-soft: rgba(23, 19, 15, 0.64);
+  --v-ink-faint: rgba(23, 19, 15, 0.44);
+  --v-hair: rgba(23, 19, 15, 0.16);
+  --v-hair-soft: rgba(23, 19, 15, 0.09);
+
+  /* accents, borrowed from the original palette */
+  --v-gold: #a98a4e;
+  --v-gold-soft: #c9ad76;
+  --v-oxblood: #6e2b2b;
+  --v-rose: #b4616a;
+  --v-dusk: #1b1720;
+
+  /* type */
+  --v-serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --v-sans: "Jost", "Helvetica Neue", system-ui, sans-serif;
+  --v-hand: "Caveat", "Segoe Script", cursive;
+
+  /* rhythm */
+  --v-gutter: 22px;
+  --v-measure: 44ch;
+  --v-rule: 1px solid var(--v-hair);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --v-gutter: 48px;
+  }
+}
+
+/* High contrast / larger text inherit the app's existing html classes. */
+html.hc .visitor-root {
+  --v-ink-soft: rgba(23, 19, 15, 0.86);
+  --v-ink-faint: rgba(23, 19, 15, 0.68);
+  --v-hair: rgba(23, 19, 15, 0.34);
+  --v-gold: #7d6228;
+  --v-oxblood: #571d1d;
+}
