@@ -1,0 +1,5 @@
+# Prose is not UI source. Tailwind's automatic scanner would otherwise read
+# words such as "block", "grid" or "hidden" in these documents as utility
+# classes and change the production CSS. New Markdown files here must be added
+# with `git add -f` once; tracked documents keep updating normally.
+*.md

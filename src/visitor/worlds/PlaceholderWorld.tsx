@@ -2,7 +2,7 @@ import { usePorts } from "../integration/ports";
 import { useWorld } from "../navigation/WorldProvider";
 import { WORLD_META } from "../navigation/worlds";
 import type { WorldId } from "../navigation/types";
-import { Kicker, StageStamp } from "../design/primitives";
+import { DraftNote, Folio, Kicker, PageHeader, WorldPage } from "../design/primitives";
 
 /*
   Preparation worlds.
@@ -48,50 +48,54 @@ export function PlaceholderWorld() {
   const exploreLocked = world === "explore" && sealed < 5;
 
   return (
-    <main className="v-scroll" aria-label={`${meta.title} — in preparation`}>
-      <div className="v-prep">
-        <Kicker gold>
-          {meta.numeral ? `World ${meta.numeral} · ${meta.title}` : meta.kicker}
-        </Kicker>
-        <h1 className="v-display" data-world-heading tabIndex={-1}>
-          {meta.title}
-          <span className="v-accent">.</span>
-        </h1>
+    <WorldPage label={`${meta.title} — in preparation`} narrow>
+      <PageHeader
+        kicker={meta.numeral ? `World ${meta.numeral} · ${meta.title}` : meta.kicker}
+        aside={`In preparation · ${STAGE[world]}`}
+        title={
+          <>
+            {meta.title}
+            <span className="v-accent">.</span>
+          </>
+        }
+        deck={meta.line}
+        meta={
+          <>
+            <Kicker>{exploreLocked ? "Sealed" : STAGE[world]}</Kicker>
+            {exploreLocked ? (
+              <span className="v-pips" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <i key={i} data-on={i < sealed} />
+                ))}
+              </span>
+            ) : null}
+          </>
+        }
+      />
 
-        {meta.line ? <p className="v-lede">{meta.line}</p> : null}
-
-        {exploreLocked ? (
-          <p className="v-lede">
-            It opens after five chapters of the Story have been completed. Not before.
-            <span className="v-pips" aria-hidden="true" style={{ marginLeft: 12 }}>
-              {[0, 1, 2, 3, 4].map((i) => (
-                <i key={i} data-on={i < sealed} />
-              ))}
-            </span>
-          </p>
-        ) : null}
-
-        <StageStamp stage={STAGE[world]} />
-
-        <p className="v-prep-note">
-          <strong>Draft · development note</strong>
-          {NOTE[world]}
+      {exploreLocked ? (
+        <p className="v-lede v-prep-sealed">
+          It opens after five chapters of the Story have been completed. Not before.
         </p>
+      ) : null}
 
-        <div className="v-actions">
-          <button type="button" className="v-link" onClick={() => enter("atrium")}>
-            Return to the Atrium
+      <DraftNote>{NOTE[world]}</DraftNote>
+
+      <div className="v-actions">
+        <button type="button" className="v-link" onClick={() => enter("atrium")}>
+          Return to the Atrium
+        </button>
+        <button type="button" className="v-quiet" onClick={back}>
+          Back
+        </button>
+        {world === "explore" && exploreLocked ? (
+          <button type="button" className="v-quiet" onClick={() => enter("story")}>
+            Return to the Story
           </button>
-          <button type="button" className="v-quiet" onClick={back}>
-            Back
-          </button>
-          {world === "explore" && exploreLocked ? (
-            <button type="button" className="v-quiet" onClick={() => enter("story")}>
-              Return to the Story
-            </button>
-          ) : null}
-        </div>
+        ) : null}
       </div>
-    </main>
+
+      <Folio left={meta.title} center={STAGE[world]} right="Draft copy · not approved" />
+    </WorldPage>
   );
 }

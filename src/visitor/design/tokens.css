@@ -30,13 +30,53 @@
 
   /* rhythm */
   --v-gutter: 22px;
-  --v-measure: 44ch;
+  --v-measure: 46ch;
   --v-rule: 1px solid var(--v-hair);
+  --v-rule-ink: 1px solid var(--v-ink);
+
+  /* type scale */
+  --v-type-display: clamp(2.9rem, 8.4vw, 6.6rem);
+  --v-type-title: clamp(2rem, 4.4vw, 3.2rem);
+  --v-type-quote: clamp(1.5rem, 2.7vw, 2.2rem);
+  --v-type-deck: clamp(1.02rem, 1.5vw, 1.24rem);
+  --v-type-body: 1rem;
+  --v-type-meta: 0.58rem;
+  --v-type-micro: 0.5rem;
+  --v-leading-display: 0.94;
+  --v-leading-title: 1.04;
+  --v-leading-quote: 1.3;
+  --v-leading-body: 1.65;
+  --v-tracking-meta: 0.28em;
+  --v-tracking-kicker: 0.32em;
+
+  /* vertical rhythm */
+  --v-space-1: 4px;
+  --v-space-2: 8px;
+  --v-space-3: 12px;
+  --v-space-4: 16px;
+  --v-space-5: 24px;
+  --v-space-6: 36px;
+  --v-space-7: 56px;
+  --v-space-8: 88px;
+  --v-page-max: 1320px;
+  --v-page-narrow: 1120px;
+  --v-section-gap: 44px;
+
+  /* motion */
+  --v-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --v-dur: 0.45s;
 }
 
 @media (min-width: 900px) {
   :root {
     --v-gutter: 48px;
+    --v-section-gap: 56px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --v-gutter: 56px;
   }
 }
 

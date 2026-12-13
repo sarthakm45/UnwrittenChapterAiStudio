@@ -1,7 +1,6 @@
-import type { ReactNode } from "react";
 import { usePorts } from "../integration/ports";
 import { useWorld } from "../navigation/WorldProvider";
-import { Kicker } from "../design/primitives";
+import { Folio, Kicker, PageHeader, Section, WorldPage } from "../design/primitives";
 
 /*
   Settings, re-presented for the visitor.
@@ -67,18 +66,6 @@ function Slider({
   );
 }
 
-function Section({ no, title, children }: { no: string; title: string; children: ReactNode }) {
-  return (
-    <section className="v-setting-section">
-      <div className="v-setting-heading">
-        <p className="serif v-setting-no">{no}</p>
-        <h2 className="eyebrow">{title}</h2>
-      </div>
-      <div className="v-setting-body">{children}</div>
-    </section>
-  );
-}
-
 export function SettingsWorld() {
   const ports = usePorts();
   const { enter } = useWorld();
@@ -101,16 +88,25 @@ export function SettingsWorld() {
   };
 
   return (
-    <main className="v-scroll" aria-label="Settings">
-      <div className="v-settings">
-        <header className="v-settings-head">
-          <Kicker gold>Quietly adjust · six sections</Kicker>
-          <h1 className="v-display" data-world-heading tabIndex={-1}>
+    <WorldPage label="Settings" narrow>
+      <PageHeader
+        kicker="Quietly adjust · six sections"
+        aside="Unchanged behaviour"
+        title={
+          <>
             Settings<span className="v-accent">.</span>
-          </h1>
-        </header>
+          </>
+        }
+        deck="Sound, captions, access and privacy — the controls behave exactly as they do in the prototype."
+        meta={
+          <>
+            <Kicker>Six sections</Kicker>
+            <Kicker>Prototype settings</Kicker>
+          </>
+        }
+      />
 
-        <Section no="i" title="Sound & music">
+        <Section no="i" title="Sound & music" className="v-setting-section">
           <Toggle
             on={!settings.muted}
             onChange={toggleSound}
@@ -135,7 +131,7 @@ export function SettingsWorld() {
           </div>
         </Section>
 
-        <Section no="ii" title="Subtitles">
+        <Section no="ii" title="Subtitles" className="v-setting-section">
           <Toggle
             on={settings.subtitles}
             onChange={(v) => setSettings({ subtitles: v })}
@@ -144,7 +140,7 @@ export function SettingsWorld() {
           />
         </Section>
 
-        <Section no="iii" title="Accessibility">
+        <Section no="iii" title="Accessibility" className="v-setting-section">
           <Toggle
             on={settings.reduceMotion}
             onChange={(v) => setSettings({ reduceMotion: v })}
@@ -160,7 +156,7 @@ export function SettingsWorld() {
           />
         </Section>
 
-        <Section no="iv" title="Camera & privacy">
+        <Section no="iv" title="Camera & privacy" className="v-setting-section">
           <p className="v-setting-statement">{cameraLabel}</p>
           <p className="v-setting-copy">
             The camera is only used on the face-check step, as a live preview on your own screen. In this prototype
@@ -178,7 +174,7 @@ export function SettingsWorld() {
           </div>
         </Section>
 
-        <Section no="v" title="Account & session">
+        <Section no="v" title="Account & session" className="v-setting-section">
           <p className="v-setting-statement">{session.email ?? "No email entered this session"}</p>
           <p className="v-setting-copy">Prototype session — nothing is stored on a server.</p>
           <div className="v-setting-inline">
@@ -198,7 +194,7 @@ export function SettingsWorld() {
           </div>
         </Section>
 
-        <Section no="vi" title="Prototype tools">
+        <Section no="vi" title="Prototype tools" className="v-setting-section">
           <p className="v-setting-copy">
             Only Chapter 01 has a directed scene so far. These shortcuts let you review the rest of the experience.
             They would not exist in the final build.
@@ -222,7 +218,8 @@ export function SettingsWorld() {
             </button>
           </div>
         </Section>
-      </div>
-    </main>
+
+      <Folio left="Settings · six sections" center="Prototype session" right="Nothing stored on a server" />
+    </WorldPage>
   );
 }

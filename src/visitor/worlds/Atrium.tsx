@@ -1,7 +1,7 @@
 import { usePorts } from "../integration/ports";
 import { useWorld } from "../navigation/WorldProvider";
 import { HUB_WORLDS } from "../navigation/worlds";
-import { Caption, Kicker } from "../design/primitives";
+import { Caption, Folio, Kicker, PageHeader, WorldPage } from "../design/primitives";
 import { VISITOR_CONTENT } from "../content/adapter";
 import { SiPresence } from "../chrome/SiPresence";
 
@@ -95,23 +95,19 @@ export function Atrium() {
   });
 
   return (
-    <main className="v-scroll" aria-label="The Atrium">
-      <div className="v-atrium">
-        <header className="v-mast">
-          <div className="v-mast-rule">
-            <Kicker>Invitation · No. 001</Kicker>
-            <Kicker gold>For one reader only</Kicker>
-          </div>
-          <h1 className="v-display" data-world-heading tabIndex={-1}>
+    <WorldPage label="The Atrium">
+      <PageHeader
+        kicker="Invitation · No. 001"
+        aside="For one reader only"
+        title={
+          <>
             Our <em>Unwritten</em>
             <br />
             Chapter<span className="v-accent">.</span>
-          </h1>
-          <p className="v-lede">
-            Not to browse, not to scroll. To walk through something that really happened — once,
-            quietly, with a guide who will not tell you everything.
-          </p>
-        </header>
+          </>
+        }
+        deck="Not to browse, not to scroll. To walk through something that really happened — once, quietly, with a guide who will not tell you everything."
+      />
 
         <div className="v-atrium-grid">
           <nav aria-label="Contents">
@@ -190,14 +186,11 @@ export function Atrium() {
           </aside>
         </div>
 
-        <footer className="v-foot">
-          <Kicker>
-            {completed} / {VISITOR_CONTENT.chapters.length} chapters complete
-          </Kicker>
-          <Kicker>Prototype session — nothing is stored on a server</Kicker>
-          <Kicker>Best experienced in the dark, with headphones</Kicker>
-        </footer>
-      </div>
-    </main>
+      <Folio
+        left={`${completed} / ${VISITOR_CONTENT.chapters.length} chapters complete`}
+        center="Prototype session — nothing is stored on a server"
+        right="Best experienced in the dark, with headphones"
+      />
+    </WorldPage>
   );
 }

@@ -9,7 +9,7 @@ never imports `src/admin/**` and currently imports nothing from `AppContext`.
 |---|---|---|
 | 0 | Harness, WorldController, Atrium foundation, editorial system | approved |
 | 1 | Story / Chapter / Si / Settings worlds, legacy port adapter | complete, awaiting review — see `docs/stage1-parity.md` |
-| 2 | Editorial system completed across worlds | not started |
+| 2 | Editorial design system across worlds | complete, awaiting review — see `docs/stage2-editorial-system.md` |
 | 3 | Scrapbook: “Our Memories, Still Here” | not started |
 | 4 | Explore: 3D memory world, cat, SS/SM presence | not started |
 | 5 | Content contract gate, full ending, unreachable page | not started |
@@ -56,7 +56,10 @@ npm run build
 - `design/` — tokens, plain-CSS editorial base, small primitives.
 - `content/` — proposal schema, seed, mapping, adapter; `si.ts` holds Si's
   approved scripted lines.
+- `design/` — tokens, base CSS, editorial primitives (`WorldPage`, `PageHeader`,
+  `Section`, `PullQuote`, `DraftNote`, `Folio`) and world CSS.
 - `integration/` — ports contract, mock ports, guarded audio port.
 - `dev/` — standalone harness (own Vite config, own HTML entry, screenshots).
-- `docs/` — Stage 1 parity report, content proposal, character rig handoff,
-  integration gate checklist.
+- `docs/` — Stage 1 parity and Stage 2 editorial reports, the proposed Photo
+  Wall contract (+ example JSON, pending Claude review), content proposal,
+  character rig handoff and integration gate checklist.

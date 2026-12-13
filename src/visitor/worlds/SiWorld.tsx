@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { usePorts } from "../integration/ports";
 import { useWorld } from "../navigation/WorldProvider";
-import { Kicker } from "../design/primitives";
+import { Caption, Folio, Kicker, PageHeader, PullQuote, WorldPage } from "../design/primitives";
 import { AGE_LABELS, SiCharacter, type Age } from "../../components/SiCharacter";
 import { SI_LINES } from "../content/si";
 
@@ -57,21 +57,21 @@ export function SiWorld() {
   };
 
   return (
-    <main className="v-scroll" aria-label="Si">
-      <div className="v-si-world">
-        <header className="v-si-head">
-          <Kicker gold>Your guide</Kicker>
-          <h1 className="v-display" data-world-heading tabIndex={-1}>
+    <WorldPage label="Si">
+      <PageHeader
+        kicker="Your guide"
+        aside="Scripted for now"
+        title={
+          <>
             Si<span className="v-accent">.</span>
-          </h1>
-          <p className="v-lede">
-            Part guide, part very curious companion. Her replies are scripted for now — and she
-            never makes anything up about the story.
-          </p>
-        </header>
+          </>
+        }
+        deck="Part guide, part very curious companion. Her replies are scripted for now — and she never makes anything up about the story."
+      />
 
-        <div className="v-si-grid">
-          <div className="v-si-stage">
+      <div className="v-si-grid">
+        <div className="v-si-stage">
+          <figure className="v-plate v-si-plate">
             <div className="v-si-portrait">
               <SiCharacter
                 age={age}
@@ -80,50 +80,63 @@ export function SiWorld() {
                 className="v-si-portrait-svg"
               />
             </div>
-            <div className="v-ages" role="group" aria-label="Si’s ages">
-              {AGE_LABELS.map((label, index) => (
-                <button
-                  key={label}
-                  type="button"
-                  className="v-age"
-                  aria-pressed={age === index}
-                  onClick={() => {
-                    setAge(index as Age);
-                    ports.audio.chime(index * 2);
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <figcaption className="v-plate-cap">
+              <Caption>Plate II · Si, at four ages</Caption>
+              <Kicker>Original rig</Kicker>
+            </figcaption>
+          </figure>
+
+          <div className="v-ages" role="group" aria-label="Si’s ages">
+            {AGE_LABELS.map((label, index) => (
+              <button
+                key={label}
+                type="button"
+                className="v-age"
+                aria-pressed={age === index}
+                onClick={() => {
+                  setAge(index as Age);
+                  ports.audio.chime(index * 2);
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="v-si-script">
+          <div className="v-si-meta">
+            <Kicker>
+              Line {Math.min(step + 1, SI_LINES.length)} / {SI_LINES.length}
+            </Kicker>
+            <Kicker>No invented dialogue</Kicker>
           </div>
 
-          <div className="v-si-script">
-            <p className="v-kicker v-si-count">
-              Line {Math.min(step + 1, SI_LINES.length)} / {SI_LINES.length}
-            </p>
-            <blockquote className="serif v-si-line">{line.text}</blockquote>
+          <PullQuote textClassName="v-si-line" cite="Si AI · your guide">
+            {line.text}
+          </PullQuote>
 
-            <div className="v-actions">
-              {!lastLine ? (
-                <button type="button" className="v-link" onClick={advance}>
-                  Continue
-                </button>
-              ) : (
-                <button type="button" className="v-link" onClick={() => enter("story")}>
-                  Read the Story
-                </button>
-              )}
-              <button type="button" className="v-quiet" onClick={restart}>
-                Start again
+          <div className="v-actions">
+            {!lastLine ? (
+              <button type="button" className="v-link" onClick={advance}>
+                Continue
               </button>
-              <button type="button" className="v-quiet" onClick={() => enter("atrium")}>
-                Return to the Atrium
+            ) : (
+              <button type="button" className="v-link" onClick={() => enter("story")}>
+                Read the Story
               </button>
-            </div>
+            )}
+            <button type="button" className="v-quiet" onClick={restart}>
+              Start again
+            </button>
+            <button type="button" className="v-quiet" onClick={() => enter("atrium")}>
+              Return to the Atrium
+            </button>
           </div>
         </div>
       </div>
-    </main>
+
+      <Folio left="Si · your guide" center="Four ages · one script" right="Nothing invented" />
+    </WorldPage>
   );
 }
