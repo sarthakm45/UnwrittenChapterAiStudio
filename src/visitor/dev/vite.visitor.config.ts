@@ -13,7 +13,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../..");
 
 export default defineConfig({
-  root: here,
+  root: repoRoot,
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

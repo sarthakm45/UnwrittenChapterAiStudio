@@ -6,6 +6,7 @@ import { WorldHost } from "./navigation/WorldHost";
 import { WorldChrome } from "./chrome/WorldChrome";
 import "./design/tokens.css";
 import "./design/base.css";
+import "./design/worlds.css";
 
 /*
   VisitorRoot — the whole visitor experience behind one component.
@@ -27,6 +28,21 @@ export function VisitorRoot({
     document.body.classList.add("visitor");
     return () => document.body.classList.remove("visitor");
   }, []);
+
+  // Sound persists across refreshes, but browsers only allow audio after a
+  // gesture. The first tap or key after a refresh reopens the audio engine.
+  useEffect(() => {
+    if (ports.settings.muted) return;
+    const unlock = () => {
+      if (!ports.audio.isEnabled()) ports.audio.enable();
+    };
+    window.addEventListener("pointerdown", unlock, { once: true, passive: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, [ports, ports.settings.muted]);
 
   const skipToWorld = useCallback(() => {
     const heading = document.querySelector<HTMLElement>("[data-world-heading]");

@@ -15,6 +15,7 @@ import { Kicker, StageStamp } from "../design/primitives";
 const STAGE: Record<WorldId, string> = {
   atrium: "",
   story: "Stage 1",
+  chapter: "Stage 1",
   explore: "Stage 4",
   si: "Stage 1",
   settings: "Stage 1",
@@ -24,6 +25,7 @@ const STAGE: Record<WorldId, string> = {
 
 const NOTE: Record<WorldId, string> = {
   atrium: "",
+  chapter: "The chapter film is mounted in Stage 1.",
   story:
     "The ten-milestone index, resume state and the existing playable Chapter 01 are set into this world in Stage 1. The eight coded scenes are not changed.",
   explore:

@@ -38,7 +38,7 @@ export function WorldChrome({
   };
 
   return (
-    <header className="v-chrome">
+    <header className="v-chrome" data-quiet={world === "chapter"}>
       <div className="v-chrome-in">
         <button type="button" className="v-wordmark" onClick={() => enter("atrium")} aria-label="Our Unwritten Chapter — return to the Atrium">
           Our Unwritten Chapter

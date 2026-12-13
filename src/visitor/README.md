@@ -7,8 +7,8 @@ never imports `src/admin/**` and currently imports nothing from `AppContext`.
 
 | Stage | Scope | Status |
 |---|---|---|
-| 0 | Harness, WorldController, Atrium foundation, editorial system | complete, awaiting review |
-| 1 | Story / Chapter / Si / Settings worlds, legacy port adapter | not started |
+| 0 | Harness, WorldController, Atrium foundation, editorial system | approved |
+| 1 | Story / Chapter / Si / Settings worlds, legacy port adapter | complete, awaiting review — see `docs/stage1-parity.md` |
 | 2 | Editorial system completed across worlds | not started |
 | 3 | Scrapbook: “Our Memories, Still Here” | not started |
 | 4 | Explore: 3D memory world, cat, SS/SM presence | not started |
@@ -19,6 +19,7 @@ Run the harness:
 
 ```bash
 npx vite --config src/visitor/dev/vite.visitor.config.ts
+# open http://localhost:5180/src/visitor/dev/
 npx tsc --noEmit
 npm run build
 ```
@@ -43,12 +44,19 @@ npm run build
 
 ## File map
 
-- `VisitorRoot.tsx` — mount point; providers, chrome, world host.
+- `VisitorRoot.tsx` — mount point; providers, chrome, world host, first-gesture
+  audio unlock after a refresh.
 - `navigation/` — world registry, controller, transitions, host.
-- `worlds/` — Atrium and preparation worlds.
-- `chrome/` — persistent header: four worlds, sound, edition switch.
+- `worlds/` — Atrium, Story index, Chapter world, Si's room, Settings, and the
+  preparation/placeholder worlds.
+- `chapter/` — the Chapter 01 film: scene clock and chrome, built on the existing
+  `src/chapter/scenes.tsx` and primitives.
+- `chrome/` — persistent header (four worlds, sound, edition switch) and Si's
+  in-world presence.
 - `design/` — tokens, plain-CSS editorial base, small primitives.
-- `content/` — proposal schema, seed, mapping, adapter.
+- `content/` — proposal schema, seed, mapping, adapter; `si.ts` holds Si's
+  approved scripted lines.
 - `integration/` — ports contract, mock ports, guarded audio port.
-- `dev/` — standalone harness (own Vite config, own HTML entry).
-- `docs/` — content proposal, character rig handoff, integration gate checklist.
+- `dev/` — standalone harness (own Vite config, own HTML entry, screenshots).
+- `docs/` — Stage 1 parity report, content proposal, character rig handoff,
+  integration gate checklist.

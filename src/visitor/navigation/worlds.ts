@@ -38,6 +38,16 @@ export const WORLD_META: Record<WorldId, WorldMeta> = {
     announce: "The Story world. Ten milestones, told like a film.",
     hub: true,
   },
+  chapter: {
+    id: "chapter",
+    numeral: "I",
+    title: "First Glimpse",
+    kicker: "Chapter 01",
+    line: "",
+    meta: "Eight scenes · about 70 seconds",
+    announce: "Chapter 01, First Glimpse. The film is playing.",
+    hub: false,
+  },
   explore: {
     id: "explore",
     numeral: "II",

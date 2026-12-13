@@ -13,14 +13,15 @@ import type {
 /*
   Harness-only ports implementation.
 
-  It deliberately mirrors the existing Settings / Progress / Session shapes so
-  that swapping in the legacy adapter at the integration gate is a one-line
-  change. Reads real progress for display parity, but every write goes to a
-  visitor-owned dev key — the real prototype state is never touched.
+  Mirrors the existing Settings / Progress / Session shapes so the legacy
+  adapter can be dropped in at the integration gate. Reads real progress for
+  display parity, but every write goes to a visitor-owned dev key — the real
+  prototype state is never touched.
 */
 
 const DEV_SETTINGS = "ouc.visitor.dev.settings.v1";
 const DEV_PROGRESS = "ouc.visitor.dev.progress.v1";
+const DEV_SESSION = "ouc.visitor.dev.session.v1";
 const PREFS = "ouc.visitor.prefs.v1";
 const REAL_PROGRESS = "ouc.progress.v1";
 
@@ -38,6 +39,7 @@ const DEFAULT_SETTINGS: SettingsView = {
 };
 
 const DEFAULT_PROGRESS: ProgressView = { completed: [], resume: null };
+const DEFAULT_SESSION: SessionView = { email: null, cameraConsent: "unknown" };
 
 function readJSON<T>(key: string, fallback: T): T {
   try {
@@ -57,7 +59,7 @@ function writeJSON(key: string, value: unknown) {
 }
 
 function clearHarnessData() {
-  for (const key of [DEV_SETTINGS, DEV_PROGRESS, PREFS]) {
+  for (const key of [DEV_SETTINGS, DEV_PROGRESS, DEV_SESSION, PREFS]) {
     try {
       localStorage.removeItem(key);
     } catch {
@@ -80,15 +82,21 @@ export function MockVisitorPorts({ devTools = false }: { devTools?: boolean }) {
     if (own.completed.length || own.resume) return own;
     return readJSON<ProgressView>(REAL_PROGRESS, DEFAULT_PROGRESS);
   });
-  const [session, setSession] = useState<SessionView>({ email: null, cameraConsent: "unknown" });
+  const [session, setSessionState] = useState<SessionView>(() =>
+    readJSON<SessionView>(DEV_SESSION, DEFAULT_SESSION),
+  );
   const [mode, setModeState] = useState<PresentationMode>(() =>
     readJSON<{ mode: PresentationMode }>(PREFS, { mode: "cinematic" }).mode,
   );
   const ending = useMemo<EndingPort>(() => ({ closed: false, decision: null, response: null }), []);
-  const audio = useMemo(() => createAudioPort(), []);
+  const audio = useMemo(() => createAudioPort(devTools), [devTools]);
 
   const setSettings = useCallback((patch: Partial<SettingsView>) => {
     setSettingsState((current) => ({ ...current, ...patch }));
+  }, []);
+
+  const setSession = useCallback((patch: Partial<SessionView>) => {
+    setSessionState((current) => ({ ...current, ...patch }));
   }, []);
 
   const setMode = useCallback((next: PresentationMode) => {
@@ -97,16 +105,26 @@ export function MockVisitorPorts({ devTools = false }: { devTools?: boolean }) {
   }, []);
 
   const completeChapter = useCallback((n: number) => {
-    setProgress((current) => ({
-      completed: current.completed.includes(n)
-        ? current.completed
-        : [...current.completed, n].sort((a, b) => a - b),
-      resume: null,
-    }));
+    setProgress((current) => {
+      if (current.completed.includes(n) && current.resume === null) return current;
+      return {
+        completed: current.completed.includes(n)
+          ? current.completed
+          : [...current.completed, n].sort((a, b) => a - b),
+        resume: null,
+      };
+    });
+  }, []);
+
+  const setResume = useCallback((resume: ProgressView["resume"]) => {
+    setProgress((current) => ({ ...current, resume }));
   }, []);
 
   const resetProgress = useCallback(() => setProgress(DEFAULT_PROGRESS), []);
-  const signOut = useCallback(() => setSession({ email: null, cameraConsent: "unknown" }), []);
+
+  const signOut = useCallback(() => {
+    setSessionState(DEFAULT_SESSION);
+  }, []);
 
   useEffect(() => {
     writeJSON(DEV_SETTINGS, settings);
@@ -121,21 +139,41 @@ export function MockVisitorPorts({ devTools = false }: { devTools?: boolean }) {
     writeJSON(DEV_PROGRESS, progress);
   }, [progress]);
 
+  useEffect(() => {
+    writeJSON(DEV_SESSION, session);
+  }, [session]);
+
   const ports = useMemo<VisitorPorts>(
     () => ({
       settings,
       setSettings,
       progress,
       completeChapter,
+      setResume,
       resetProgress,
       session,
+      setSession,
       signOut,
       audio,
       ending,
       mode,
       setMode,
     }),
-    [settings, setSettings, progress, completeChapter, resetProgress, session, signOut, audio, ending, mode, setMode],
+    [
+      settings,
+      setSettings,
+      progress,
+      completeChapter,
+      setResume,
+      resetProgress,
+      session,
+      setSession,
+      signOut,
+      audio,
+      ending,
+      mode,
+      setMode,
+    ],
   );
 
   const handleDevReset = useCallback(() => {

@@ -1,6 +1,10 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Atrium } from "../worlds/Atrium";
+import { StoryWorld } from "../worlds/StoryWorld";
+import { ChapterWorld } from "../worlds/ChapterWorld";
+import { SiWorld } from "../worlds/SiWorld";
+import { SettingsWorld } from "../worlds/SettingsWorld";
 import { PlaceholderWorld } from "../worlds/PlaceholderWorld";
 import { usePorts } from "../integration/ports";
 import { useWorld } from "./WorldProvider";
@@ -16,10 +20,11 @@ import type { WorldId } from "./types";
 
 const WORLD_VIEWS: Record<WorldId, () => React.JSX.Element> = {
   atrium: Atrium,
-  story: PlaceholderWorld,
+  story: StoryWorld,
+  chapter: ChapterWorld,
   explore: PlaceholderWorld,
-  si: PlaceholderWorld,
-  settings: PlaceholderWorld,
+  si: SiWorld,
+  settings: SettingsWorld,
   scrapbook: PlaceholderWorld,
   ending: PlaceholderWorld,
 };

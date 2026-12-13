@@ -1,6 +1,7 @@
 export type WorldId =
   | "atrium"
   | "story"
+  | "chapter"
   | "explore"
   | "si"
   | "settings"
@@ -10,6 +11,7 @@ export type WorldId =
 export const WORLD_IDS: readonly WorldId[] = [
   "atrium",
   "story",
+  "chapter",
   "explore",
   "si",
   "settings",

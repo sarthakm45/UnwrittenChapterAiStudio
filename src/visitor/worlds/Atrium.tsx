@@ -3,6 +3,7 @@ import { useWorld } from "../navigation/WorldProvider";
 import { HUB_WORLDS } from "../navigation/worlds";
 import { Caption, Kicker } from "../design/primitives";
 import { VISITOR_CONTENT } from "../content/adapter";
+import { SiPresence } from "../chrome/SiPresence";
 
 /*
   The Atrium — the hub. Four worlds, one composition.
@@ -171,15 +172,20 @@ export function Atrium() {
             </figure>
 
             <div className="v-guide">
-              <Kicker gold>Your guide</Kicker>
-              <p className="v-guide-name">Si AI</p>
-              <p className="v-guide-line">
-                “Hi. I’m Si AI. I’ll be walking you through this place — part guide, part very
-                curious companion.”
-              </p>
-              <button type="button" className="v-link" onClick={() => enter("si")}>
-                Visit her room
-              </button>
+              <div className="v-guide-portrait">
+                <SiPresence age={3} />
+              </div>
+              <div className="v-guide-copy">
+                <Kicker gold>Meet your guide</Kicker>
+                <p className="v-guide-name">Si AI</p>
+                <p className="v-guide-line">
+                  “Hi. I’m Si AI. I’ll be walking you through this place — part guide, part very
+                  curious companion.”
+                </p>
+                <button type="button" className="v-link" onClick={() => enter("si")}>
+                  Visit her room
+                </button>
+              </div>
             </div>
           </aside>
         </div>

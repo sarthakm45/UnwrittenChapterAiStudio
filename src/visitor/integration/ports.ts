@@ -1,12 +1,13 @@
 import { createContext, useContext } from "react";
+import type { VisitorMood } from "../content/schema";
 
 /*
   The visitor integration boundary.
 
   Worlds never import AppContext, and they never import Claude's Admin Studio.
-  They read a narrow, structural projection called VisitorPorts. A mock
-  implementation drives the standalone harness; at the integration gate a
-  legacy adapter maps these same fields onto the existing useApp() context.
+  They read a narrow, structural projection called VisitorPorts. The harness
+  supplies MockVisitorPorts; at the integration gate a legacy adapter maps
+  these same fields onto the existing useApp() context.
 */
 
 export type PresentationMode = "cinematic" | "scrapbook";
@@ -52,6 +53,10 @@ export interface AudioPort {
   disable(): void;
   isEnabled(): boolean;
   setVolumes(settings: SettingsView): void;
+  setMood(mood: VisitorMood): void;
+  startAmbient(mood: VisitorMood): void;
+  /** Starts the existing reveal score and returns its stop function. */
+  revealScore(): () => void;
   tick(): void;
   chime(step: number): void;
   whoosh(): void;
@@ -62,8 +67,10 @@ export interface VisitorPorts {
   setSettings(patch: Partial<SettingsView>): void;
   progress: ProgressView;
   completeChapter(n: number): void;
+  setResume(resume: ProgressView["resume"]): void;
   resetProgress(): void;
   session: SessionView;
+  setSession(patch: Partial<SessionView>): void;
   signOut(): void;
   audio: AudioPort;
   ending: EndingPort;
