@@ -55,7 +55,7 @@ export const WORLD_META: Record<WorldId, WorldMeta> = {
     kicker: "Sealed",
     line: "Strange little rooms, hidden details, small experiments.",
     meta: "Locked · 0 of 5 chapters",
-    announce: "The Explore world. Sealed until five chapters are complete.",
+    announce: "The Explore world. A dark room of floating photographs.",
     hub: true,
   },
   si: {

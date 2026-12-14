@@ -11,7 +11,7 @@ never imports `src/admin/**` and currently imports nothing from `AppContext`.
 | 1 | Story / Chapter / Si / Settings worlds, legacy port adapter | complete, awaiting review — see `docs/stage1-parity.md` |
 | 2 | Editorial design system across worlds | complete, awaiting review — see `docs/stage2-editorial-system.md` |
 | 3 | Scrapbook: “Our Memories, Still Here” | not started |
-| 4 | Explore: 3D memory world, cat, SS/SM presence | not started |
+| 4 | Explore: 3D memory room, camera, plates, cat/SS/SM placeholders | prototype complete, awaiting review — see `docs/stage4-explore.md` |
 | 5 | Content contract gate, full ending, unreachable page | not started |
 | Gate | Shared `App.tsx` / `AppContext.tsx` integration | blocked on reconciliation |
 
@@ -20,9 +20,13 @@ Run the harness:
 ```bash
 npx vite --config src/visitor/dev/vite.visitor.config.ts
 # open http://localhost:5180/src/visitor/dev/
+# Explore prototype: ?explore=preview
 npx tsc --noEmit
 npm run build
 ```
+
+`?explore=preview` is a harness-only bypass compiled out of production. In
+normal play, Explore still opens only after five completed Story chapters.
 
 ## Boundaries
 
@@ -53,13 +57,15 @@ npm run build
   `src/chapter/scenes.tsx` and primitives.
 - `chrome/` — persistent header (four worlds, sound, edition switch) and Si's
   in-world presence.
-- `design/` — tokens, plain-CSS editorial base, small primitives.
+- `design/` — tokens, plain-CSS editorial base, editorial primitives
+  (`WorldPage`, `PageHeader`, `Section`, `PullQuote`, `DraftNote`, `Folio`) and
+  world CSS.
 - `content/` — proposal schema, seed, mapping, adapter; `si.ts` holds Si's
   approved scripted lines.
-- `design/` — tokens, base CSS, editorial primitives (`WorldPage`, `PageHeader`,
-  `Section`, `PullQuote`, `DraftNote`, `Folio`) and world CSS.
+- `explore/` — the Stage 4 CSS-3D memory room: camera, plates, mock provider,
+  selected-plate inspection, cat and SS/SM placeholders, its own CSS.
 - `integration/` — ports contract, mock ports, guarded audio port.
 - `dev/` — standalone harness (own Vite config, own HTML entry, screenshots).
-- `docs/` — Stage 1 parity and Stage 2 editorial reports, the proposed Photo
-  Wall contract (+ example JSON, pending Claude review), content proposal,
-  character rig handoff and integration gate checklist.
+- `docs/` — Stage 1 parity, Stage 2 editorial and Stage 4 Explore reports, the
+  proposed Photo Wall contract (+ example JSON, pending Claude review), content
+  proposal, character rig handoff and integration gate checklist.

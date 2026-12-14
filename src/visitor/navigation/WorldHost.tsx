@@ -6,6 +6,7 @@ import { ChapterWorld } from "../worlds/ChapterWorld";
 import { SiWorld } from "../worlds/SiWorld";
 import { SettingsWorld } from "../worlds/SettingsWorld";
 import { PlaceholderWorld } from "../worlds/PlaceholderWorld";
+import { ExploreEntry } from "../explore/ExploreEntry";
 import { usePorts } from "../integration/ports";
 import { useWorld } from "./WorldProvider";
 import { worldVariants } from "./transitions";
@@ -22,7 +23,7 @@ const WORLD_VIEWS: Record<WorldId, () => React.JSX.Element> = {
   atrium: Atrium,
   story: StoryWorld,
   chapter: ChapterWorld,
-  explore: PlaceholderWorld,
+  explore: ExploreEntry,
   si: SiWorld,
   settings: SettingsWorld,
   scrapbook: PlaceholderWorld,
