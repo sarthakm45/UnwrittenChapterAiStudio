@@ -1,0 +1,1012 @@
+/*
+  Explore v2 — a physical room, not a gallery UI.
+
+  The canvas owns the image. Everything else is quiet editorial chrome: a
+  masthead, a station rail, a physical caption card and a small set of controls.
+  Two authored themes change architecture, materials, light and paper — not
+  merely the background colour.
+*/
+
+.vx {
+  --vx-ink: #241c14;
+  --vx-soft: rgba(36, 28, 20, 0.7);
+  --vx-faint: rgba(36, 28, 20, 0.5);
+  --vx-line: rgba(36, 28, 20, 0.2);
+  --vx-line-soft: rgba(36, 28, 20, 0.1);
+  --vx-accent: #8d5a35;
+  --vx-paper: #f0e7d8;
+  --vx-panel: #f5eee1;
+  --vx-panel-edge: rgba(59, 42, 27, 0.16);
+  --vx-scrim-top: rgba(240, 231, 216, 0.82);
+  --vx-scrim-bottom: rgba(236, 225, 208, 0.9);
+  --vx-shadow: 0 36px 90px -42px rgba(47, 31, 17, 0.55);
+  --vx-key: rgba(36, 28, 20, 0.09);
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--vx-ink);
+  background: var(--vx-paper);
+  font-family: var(--v-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.vx[data-theme="nocturne"] {
+  --vx-ink: #f2ead9;
+  --vx-soft: rgba(242, 234, 217, 0.7);
+  --vx-faint: rgba(242, 234, 217, 0.4);
+  --vx-line: rgba(242, 234, 217, 0.22);
+  --vx-line-soft: rgba(242, 234, 217, 0.1);
+  --vx-accent: #c9a26b;
+  --vx-paper: #0e141a;
+  --vx-panel: #131a20;
+  --vx-panel-edge: rgba(242, 234, 217, 0.16);
+  --vx-scrim-top: rgba(10, 15, 20, 0.82);
+  --vx-scrim-bottom: rgba(9, 13, 18, 0.88);
+  --vx-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9);
+  --vx-key: rgba(242, 234, 217, 0.12);
+}
+
+.vx *,
+.vx *::before,
+.vx *::after {
+  box-sizing: border-box;
+}
+
+.vx :focus-visible {
+  outline: 1px solid var(--vx-accent);
+  outline-offset: 4px;
+}
+
+.vx-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────────────────────── the physical image ───────────────────────── */
+
+.vx-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--vx-paper);
+}
+
+.vx-stage canvas,
+.vx-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vx-stage canvas:active {
+  cursor: grabbing;
+}
+
+/* Vignette + legibility scrims are part of the cinematography. */
+.vx-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--vx-scrim-top) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 66%, var(--vx-scrim-bottom) 100%),
+    radial-gradient(140% 100% at 50% 42%, rgba(0, 0, 0, 0) 42%, rgba(20, 13, 8, 0.16) 100%);
+}
+
+.vx[data-theme="nocturne"] .vx-scrim {
+  background:
+    linear-gradient(180deg, var(--vx-scrim-top) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 64%, var(--vx-scrim-bottom) 100%),
+    radial-gradient(130% 100% at 50% 44%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* ───────────────────────── masthead ───────────────────────── */
+
+.vx-top {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(18px, 3.6vh, 40px) var(--v-gutter) 0;
+  pointer-events: none;
+}
+
+.vx-mast {
+  max-width: min(320px, 40vw);
+}
+
+.vx-kicker {
+  margin: 0;
+  font-size: 0.53rem;
+  line-height: 1.5;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--vx-soft);
+  font-weight: 500;
+}
+
+.vx-kicker span {
+  display: inline-block;
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--vx-line);
+  color: var(--vx-accent);
+  letter-spacing: 0.2em;
+}
+
+.vx-display {
+  margin: 9px 0 0;
+  font-family: var(--v-serif);
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  color: var(--vx-ink);
+}
+
+.vx-display em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--vx-accent);
+}
+
+.vx-deck {
+  display: none;
+}
+
+.vx-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.vx-seg {
+  display: inline-flex;
+  border: 1px solid var(--vx-line);
+  background: transparent;
+}
+
+.vx-seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--vx-soft);
+  cursor: pointer;
+  padding: 8px 11px;
+  font-family: var(--v-sans);
+  font-size: 0.51rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.vx-seg button + button {
+  border-left: 1px solid var(--vx-line);
+}
+
+.vx-seg button[aria-pressed="true"] {
+  background: var(--vx-ink);
+  color: var(--vx-paper);
+}
+
+.vx-seg button:hover {
+  color: var(--vx-ink);
+}
+.vx-seg button[aria-pressed="true"]:hover {
+  color: var(--vx-paper);
+}
+
+.vx-tool {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom-color: var(--vx-line);
+  color: var(--vx-soft);
+  cursor: pointer;
+  padding: 8px 4px;
+  margin-left: 8px;
+  font-family: var(--v-sans);
+  font-size: 0.51rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.vx-tool:hover,
+.vx-tool[aria-pressed="true"] {
+  color: var(--vx-ink);
+  border-bottom-color: var(--vx-accent);
+}
+
+/* ───────────────────────── footer: hints, rail, position ───────────────────────── */
+
+.vx-footer {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(280px, 420px) minmax(150px, 1fr);
+  align-items: end;
+  gap: 24px;
+  padding: 0 var(--v-gutter) clamp(20px, 3.2vh, 32px);
+  pointer-events: none;
+}
+
+.vx-hint {
+  display: grid;
+  gap: 4px;
+  font-size: 0.6rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  color: var(--vx-soft);
+  pointer-events: none;
+}
+
+.vx-hint span[data-lead="true"] {
+  color: var(--vx-ink);
+  text-transform: uppercase;
+  font-size: 0.51rem;
+  letter-spacing: 0.26em;
+}
+
+.vx-rail {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+  width: 100%;
+}
+
+.vx-rail-step {
+  appearance: none;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 3px;
+  border: 1px solid var(--vx-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--vx-soft);
+  cursor: pointer;
+  font-size: 0.62rem;
+  line-height: 1;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.vx-rail-step:hover {
+  color: var(--vx-ink);
+  border-color: var(--vx-accent);
+}
+
+.vx-rail-track {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.vx-rail-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7px;
+  height: 1px;
+  background: var(--vx-line-soft);
+  overflow: hidden;
+}
+
+.vx-rail-line-fill {
+  display: block;
+  height: 100%;
+  background: var(--vx-accent);
+  transform-origin: left center;
+  transition: transform 0.18s linear;
+}
+
+.vx-rail ol {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vx-rail li {
+  flex: 0 0 auto;
+}
+
+.vx-rail-btn {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 2px 4px 18px;
+  color: var(--vx-soft);
+  font-family: var(--v-serif);
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  transition: color 0.3s ease;
+}
+
+.vx-rail-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: transparent;
+  transform: translateX(-50%);
+  transition: background 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.vx-rail-btn:hover {
+  color: var(--vx-ink);
+}
+
+.vx-rail-btn[data-current="true"] {
+  color: var(--vx-ink);
+}
+
+.vx-rail-btn[data-current="true"]::after {
+  background: var(--vx-accent);
+}
+
+.vx-rail-btn[data-open="true"]::after {
+  width: 7px;
+  height: 7px;
+  bottom: 3px;
+  background: var(--vx-accent);
+}
+
+.vx-position {
+  justify-self: end;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-bottom: 2px;
+  font-family: var(--v-serif);
+  color: var(--vx-ink);
+  pointer-events: none;
+}
+
+.vx-position > span {
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.vx-position i {
+  font-style: normal;
+  font-size: 0.66rem;
+  color: var(--vx-soft);
+}
+
+.vx-position small {
+  display: block;
+  margin-left: 8px;
+  font-family: var(--v-sans);
+  font-size: 0.47rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--vx-faint);
+}
+
+.vx-progress {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--vx-line-soft);
+  pointer-events: none;
+}
+
+.vx-progress span {
+  display: block;
+  height: 100%;
+  background: var(--vx-accent);
+  transform-origin: left center;
+  transition: transform 0.18s linear;
+}
+
+/* ───────────────────────── the physical caption card ───────────────────────── */
+
+.vx-card {
+  position: absolute;
+  z-index: 8;
+  right: var(--v-gutter);
+  bottom: calc(var(--v-gutter) + 62px);
+  width: min(348px, 30vw);
+  padding: 18px 20px 16px;
+  background: var(--vx-panel);
+  border: 1px solid var(--vx-panel-edge);
+  box-shadow: var(--vx-shadow);
+  animation: vx-card-in 0.55s var(--v-ease) both;
+}
+
+@keyframes vx-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vx-card[data-side="left"] {
+  left: var(--v-gutter);
+  right: auto;
+}
+
+.vx-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--vx-line-soft);
+}
+
+.vx-card-tag {
+  font-size: 0.47rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--vx-accent);
+}
+
+.vx-card-close {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--vx-soft);
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  margin: -6px -8px -6px 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: color 0.25s ease;
+}
+
+.vx-card-close:hover {
+  color: var(--vx-ink);
+}
+
+.vx-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0 14px;
+}
+
+.vx-card-numeral {
+  font-family: var(--v-serif);
+  font-size: 3.1rem;
+  line-height: 0.78;
+  color: var(--vx-accent);
+  letter-spacing: -0.02em;
+}
+
+.vx-card-title {
+  margin: 0;
+  font-family: var(--v-serif);
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: var(--vx-ink);
+}
+
+.vx-card-sub {
+  margin: 5px 0 0;
+  font-size: 0.55rem;
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--vx-faint);
+}
+
+.vx-card-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 13px 0;
+  border-top: 1px solid var(--vx-line-soft);
+  border-bottom: 1px solid var(--vx-line-soft);
+}
+
+.vx-card-meta dt {
+  margin: 0 0 3px;
+  font-size: 0.46rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--vx-faint);
+}
+
+.vx-card-meta dd {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--vx-soft);
+}
+
+.vx-card-note {
+  margin: 12px 0 14px;
+  font-size: 0.63rem;
+  line-height: 1.65;
+  color: var(--vx-faint);
+}
+
+.vx-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vx-line-soft);
+}
+
+.vx-card-actions button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  color: var(--vx-soft);
+  font-family: var(--v-sans);
+  font-size: 0.49rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.vx-card-actions button:hover {
+  color: var(--vx-ink);
+}
+
+.vx-key {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 4px;
+  border: 1px solid var(--vx-line);
+  font-size: 0.44rem;
+  letter-spacing: 0.08em;
+  color: var(--vx-faint);
+}
+
+/* ───────────────────────── loading, fallback, veil ───────────────────────── */
+
+.vx-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(90% 90% at 42% 38%, rgba(255, 249, 238, 0.9), rgba(0, 0, 0, 0) 70%),
+    var(--vx-paper);
+  transition: opacity 0.8s ease 0.35s, visibility 0s linear 1.15s;
+}
+
+.vx[data-theme="nocturne"] .vx-loading {
+  background:
+    radial-gradient(90% 90% at 42% 38%, rgba(54, 63, 70, 0.5), rgba(0, 0, 0, 0) 70%),
+    var(--vx-paper);
+}
+
+.vx-loading[data-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vx-loading-in {
+  width: min(420px, calc(100vw - 2 * var(--v-gutter)));
+}
+
+.vx-loading-title {
+  margin: 14px 0 0;
+  font-family: var(--v-serif);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--vx-ink);
+}
+
+.vx-loading-line {
+  margin: 12px 0 28px;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--vx-soft);
+}
+
+.vx-loading-bar {
+  display: block;
+  height: 1px;
+  background: var(--vx-line-soft);
+  overflow: hidden;
+}
+
+.vx-loading-bar i {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: var(--vx-accent);
+  animation: vx-loading 1.9s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+
+@keyframes vx-loading {
+  0% {
+    transform: translateX(-110%);
+  }
+  55% {
+    transform: translateX(150%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.vx-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  display: grid;
+  place-items: center;
+  padding: var(--v-gutter);
+  background: var(--vx-paper);
+  overflow-y: auto;
+}
+
+.vx-fallback-in {
+  width: min(560px, 100%);
+  padding: 32px 30px;
+  border: 1px solid var(--vx-panel-edge);
+  background: var(--vx-panel);
+}
+
+.vx-fallback h2 {
+  margin: 12px 0 10px;
+  font-family: var(--v-serif);
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.vx-fallback p {
+  margin: 0 0 10px;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  color: var(--vx-soft);
+}
+
+.vx-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 18px 0;
+}
+
+.vx-fallback-actions button,
+.vx-fallback-actions a {
+  appearance: none;
+  border: 1px solid var(--vx-line);
+  background: transparent;
+  color: var(--vx-ink);
+  cursor: pointer;
+  padding: 9px 12px;
+  font-family: var(--v-sans);
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.vx-fallback-actions button:hover,
+.vx-fallback-actions a:hover {
+  border-color: var(--vx-accent);
+  color: var(--vx-accent);
+}
+
+.vx-fallback-list {
+  margin: 20px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--vx-line-soft);
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 0.64rem;
+  color: var(--vx-faint);
+}
+
+.vx-fallback-list span {
+  display: inline-block;
+  width: 28px;
+  font-family: var(--v-serif);
+  font-size: 0.8rem;
+  color: var(--vx-accent);
+}
+
+.vx-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  background: var(--vx-paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.vx-veil[data-on="true"] {
+  opacity: 0.94;
+}
+
+/* ───────────────────────── chrome in a dark room ───────────────────────── */
+
+.v-chrome[data-explore-theme="nocturne"] {
+  background: linear-gradient(180deg, rgba(12, 17, 23, 0.99), rgba(12, 17, 23, 0.94));
+  border-bottom-color: rgba(242, 234, 217, 0.14);
+  color: #f2ead9;
+}
+
+.v-chrome[data-explore-theme="nocturne"] .v-wordmark,
+.v-chrome[data-explore-theme="nocturne"] .v-nav-btn[aria-current="true"],
+.v-chrome[data-explore-theme="nocturne"] .v-tool {
+  color: #f2ead9;
+}
+
+.v-chrome[data-explore-theme="nocturne"] .v-wordmark i {
+  background: #c9a26b;
+}
+
+.v-chrome[data-explore-theme="nocturne"] .v-nav-btn {
+  color: rgba(242, 234, 217, 0.48);
+}
+
+.v-chrome[data-explore-theme="nocturne"] .v-nav-btn:hover {
+  color: #f2ead9;
+}
+
+.v-chrome[data-explore-theme="nocturne"] .v-nav-btn::after {
+  background: #c9a26b;
+}
+
+.v-chrome[data-explore-theme="nocturne"] .v-chrome-tools {
+  border-top-color: rgba(242, 234, 217, 0.12);
+}
+
+.v-chrome[data-explore-theme="nocturne"] .v-mode {
+  border-color: rgba(242, 234, 217, 0.22);
+}
+
+.v-chrome[data-explore-theme="nocturne"] .v-mode button {
+  color: rgba(242, 234, 217, 0.52);
+}
+
+.v-chrome[data-explore-theme="nocturne"] .v-mode button[aria-pressed="true"] {
+  background: #f2ead9;
+  color: #12171d;
+}
+
+/* ───────────────────────── responsive composition ───────────────────────── */
+
+@media (max-width: 980px) {
+  .vx-footer {
+    grid-template-columns: minmax(90px, 1fr) minmax(250px, 380px) minmax(90px, 1fr);
+    gap: 14px;
+  }
+  .vx-hint {
+    font-size: 0.55rem;
+  }
+  .vx-deck {
+    display: none;
+  }
+  .vx-mast {
+    max-width: 52vw;
+  }
+}
+
+@media (max-width: 720px) {
+  .vx-top {
+    padding-top: 14px;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .vx-mast {
+    max-width: 54vw;
+  }
+  .vx-display {
+    margin-top: 7px;
+    font-size: clamp(1.2rem, 5.2vw, 1.55rem);
+  }
+  .vx-kicker {
+    font-size: 0.47rem;
+    letter-spacing: 0.24em;
+  }
+  .vx-kicker span {
+    display: none;
+  }
+  .vx-deck {
+    display: none;
+  }
+  .vx-tools {
+    gap: 2px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .vx-seg button {
+    padding: 7px 8px;
+    font-size: 0.45rem;
+    letter-spacing: 0.14em;
+  }
+  .vx-tool {
+    margin-left: 0;
+    padding: 5px 2px;
+    font-size: 0.45rem;
+    letter-spacing: 0.16em;
+  }
+  .vx-footer {
+    display: block;
+    padding: 0 var(--v-gutter) calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .vx-hint,
+  .vx-position {
+    display: none;
+  }
+  .vx-rail {
+    gap: 8px;
+  }
+  .vx-rail-step {
+    width: 32px;
+    height: 32px;
+  }
+  .vx-rail-btn {
+    font-size: 0.78rem;
+    padding: 8px 5px 20px;
+  }
+  .vx-rail-line {
+    bottom: 9px;
+  }
+  .vx[data-focus="true"] .vx-footer {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .vx-card,
+  .vx-card[data-side="left"] {
+    right: 10px;
+    left: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 42vh;
+    overflow-y: auto;
+    padding: 13px 15px 12px;
+  }
+  .vx-card-head {
+    padding: 10px 0 9px;
+  }
+  .vx-card-numeral {
+    font-size: 2.2rem;
+  }
+  .vx-card-note {
+    display: none;
+  }
+  .vx-card-meta {
+    padding: 10px 0;
+  }
+  .vx-card-actions {
+    position: sticky;
+    bottom: -12px;
+    background: var(--vx-panel);
+    padding-top: 9px;
+    padding-bottom: 2px;
+  }
+  .vx-tool--exit {
+    display: none;
+  }
+  .vx-loading-title {
+    font-size: 2rem;
+  }
+  .vx-fallback-in {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .vx-rail-btn {
+    padding-left: 3px;
+    padding-right: 3px;
+    font-size: 0.72rem;
+  }
+  .vx-rail-step {
+    width: 28px;
+    height: 28px;
+  }
+  .vx-card-meta {
+    gap: 8px;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .vx-display {
+    font-size: 1.9rem;
+  }
+  .vx-deck,
+  .vx-hint {
+    display: none;
+  }
+  .vx-card {
+    max-height: 68vh;
+    overflow-y: auto;
+  }
+  .vx-card-note {
+    display: none;
+  }
+}
+
+/* ───────────────────────── reduced motion & high contrast ───────────────────────── */
+
+.vx[data-reduced="true"] .vx-card,
+.vx[data-reduced="true"] .vx-loading,
+.vx[data-reduced="true"] .vx-veil {
+  animation: none !important;
+  transition-duration: 0.001s !important;
+}
+
+.vx[data-reduced="true"] .vx-loading-bar i {
+  animation: none;
+  width: 100%;
+  opacity: 0.5;
+}
+
+.vx[data-high-contrast="true"] {
+  --vx-soft: var(--vx-ink);
+  --vx-faint: var(--vx-soft);
+  --vx-line: var(--vx-ink);
+  --vx-panel-edge: var(--vx-ink);
+}
+
+.vx[data-high-contrast="true"] .vx-card {
+  border-width: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vx-card,
+  .vx-loading,
+  .vx-veil {
+    animation: none !important;
+    transition-duration: 0.001s !important;
+  }
+  .vx-loading-bar i {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
+}

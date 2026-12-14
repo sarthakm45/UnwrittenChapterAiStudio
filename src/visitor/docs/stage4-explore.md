@@ -1,5 +1,12 @@
 # Stage 4 — Explore visual prototype
 
+> **Status note after Stage 4b.** Explore v2 is now the default review build at
+> `?explore=preview`; this Stage 4 prototype remains reachable at
+> `?explore=legacy` and is retained as the WebGL fallback. See
+> [`stage4b-explore-redesign.md`](./stage4b-explore-redesign.md) for the new
+> room, its measured checks and its known limitations. Everything below is the
+> Stage 4 record as delivered and should be read in that context.
+
 Status: **working prototype, awaiting review.** Independent of Claude's Admin
 Studio. Not integrated with the Photo Wall contract and not claimed as final.
 

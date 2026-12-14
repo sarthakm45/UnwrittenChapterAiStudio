@@ -115,6 +115,8 @@ body.visitor {
 
 .v-wordmark {
   display: inline-flex;
+  flex: 0 0 auto;
+  white-space: nowrap;
   align-items: baseline;
   gap: 9px;
   padding: 4px 0;
@@ -269,7 +271,7 @@ body.visitor {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1120px) {
   .v-chrome-in {
     flex-wrap: nowrap;
     padding: 16px var(--v-gutter);
