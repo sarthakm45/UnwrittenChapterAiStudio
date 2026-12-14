@@ -1,0 +1,229 @@
+{
+  "contract": "ouc.photo-wall-bundle",
+  "schemaVersion": "1.0.0-proposal",
+  "revision": 3,
+  "publishedAt": "2026-12-13T00:00:00Z",
+  "modes": ["anime", "scrapbook"],
+  "media": [
+    {
+      "id": "med_example_001",
+      "status": "active",
+      "originalFilename": "example-photo-001.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 1843200,
+      "width": 2400,
+      "height": 1600,
+      "storageKey": "example/media/med_example_001/original.jpg",
+      "variants": [
+        {
+          "name": "display",
+          "storageKey": "example/media/med_example_001/display.webp",
+          "width": 1600,
+          "height": 1067,
+          "mimeType": "image/webp",
+          "byteSize": 210000
+        },
+        {
+          "name": "thumb",
+          "storageKey": "example/media/med_example_001/thumb.webp",
+          "width": 480,
+          "height": 320,
+          "mimeType": "image/webp",
+          "byteSize": 24000
+        }
+      ],
+      "checksum": "0000000000000000000000000000000000000000000000000000000000000000",
+      "dominantColor": "#8a7a66",
+      "altText": "Example accessibility description — replace with approved text.",
+      "decorative": false,
+      "caption": null,
+      "dateLabel": null,
+      "locationLabel": null,
+      "approvedForDisplay": true,
+      "metadataApprovedAt": "2026-12-13T00:00:00Z",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "med_example_002",
+      "status": "active",
+      "originalFilename": "example-photo-002.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 1542000,
+      "width": 2000,
+      "height": 3000,
+      "storageKey": "example/media/med_example_002/original.jpg",
+      "variants": [
+        {
+          "name": "display",
+          "storageKey": "example/media/med_example_002/display.webp",
+          "width": 1200,
+          "height": 1800,
+          "mimeType": "image/webp",
+          "byteSize": 180000
+        }
+      ],
+      "checksum": "1111111111111111111111111111111111111111111111111111111111111111",
+      "dominantColor": "#4a4038",
+      "altText": "Example accessibility description — replace with approved text.",
+      "decorative": false,
+      "caption": null,
+      "dateLabel": null,
+      "locationLabel": null,
+      "approvedForDisplay": true,
+      "metadataApprovedAt": "2026-12-13T00:00:00Z",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-13T00:00:00Z"
+    },
+    {
+      "id": "med_example_003",
+      "status": "active",
+      "originalFilename": "example-photo-003.jpg",
+      "mimeType": "image/jpeg",
+      "byteSize": 980000,
+      "width": 1800,
+      "height": 1200,
+      "storageKey": "example/media/med_example_003/original.jpg",
+      "variants": [
+        {
+          "name": "display",
+          "storageKey": "example/media/med_example_003/display.webp",
+          "width": 1400,
+          "height": 933,
+          "mimeType": "image/webp",
+          "byteSize": 150000
+        }
+      ],
+      "checksum": "2222222222222222222222222222222222222222222222222222222222222222",
+      "dominantColor": "#7a6a58",
+      "altText": "Example accessibility description — replace with approved text.",
+      "decorative": false,
+      "caption": null,
+      "dateLabel": null,
+      "locationLabel": null,
+      "approvedForDisplay": true,
+      "metadataApprovedAt": "2026-12-13T00:00:00Z",
+      "createdAt": "2026-12-01T00:00:00Z",
+      "updatedAt": "2026-12-13T00:00:00Z"
+    }
+  ],
+  "walls": [
+    {
+      "id": "wall_example_main",
+      "slug": "example-main-wall",
+      "title": "Example wall — replace with approved title",
+      "description": "Structural example only. Contains no real memory.",
+      "order": 1,
+      "modes": ["anime", "scrapbook"],
+      "stage": {
+        "desktop": { "aspect": 1.6, "padding": 0.06 },
+        "compact": { "aspect": 0.8, "padding": 0.04 }
+      },
+      "background": { "preset": "memory-light", "intensity": 0.5 },
+      "placements": [
+        {
+          "id": "place_example_001",
+          "mediaId": "med_example_001",
+          "wallId": "wall_example_main",
+          "order": 1,
+          "layout": {
+            "desktop": {
+              "x": 0.5,
+              "y": 0.46,
+              "width": 0.34,
+              "rotation": 0,
+              "depth": "middle",
+              "frame": "polaroid",
+              "fit": "cover",
+              "focalPoint": { "x": 0.5, "y": 0.45 }
+            },
+            "compact": {
+              "x": 0.5,
+              "y": 0.4,
+              "width": 0.62,
+              "rotation": -1
+            }
+          },
+          "metadata": {
+            "caption": null,
+            "altText": "Example accessibility description — replace with approved text.",
+            "dateLabel": null,
+            "locationLabel": null,
+            "approvedAt": "2026-12-13T00:00:00Z"
+          },
+          "emphasis": "hero",
+          "interactive": true
+        },
+        {
+          "id": "place_example_002",
+          "mediaId": "med_example_002",
+          "wallId": "wall_example_main",
+          "order": 2,
+          "layout": {
+            "desktop": {
+              "x": 0.18,
+              "y": 0.62,
+              "width": 0.18,
+              "rotation": -3,
+              "depth": "foreground",
+              "frame": "paper",
+              "fit": "cover"
+            },
+            "compact": {
+              "x": 0.22,
+              "y": 0.72,
+              "width": 0.34
+            }
+          },
+          "metadata": {
+            "caption": null,
+            "altText": "Example accessibility description — replace with approved text.",
+            "dateLabel": null,
+            "locationLabel": null,
+            "approvedAt": "2026-12-13T00:00:00Z"
+          },
+          "emphasis": "normal",
+          "interactive": true
+        },
+        {
+          "id": "place_example_003",
+          "mediaId": "med_example_003",
+          "wallId": "wall_example_main",
+          "order": 3,
+          "layout": {
+            "desktop": {
+              "x": 0.82,
+              "y": 0.66,
+              "width": 0.2,
+              "rotation": 2,
+              "depth": "background",
+              "frame": "borderless",
+              "fit": "contain"
+            },
+            "compact": {
+              "x": 0.76,
+              "y": 0.78,
+              "width": 0.3
+            }
+          },
+          "metadata": {
+            "caption": null,
+            "altText": "Example accessibility description — replace with approved text.",
+            "dateLabel": null,
+            "locationLabel": null,
+            "approvedAt": "2026-12-13T00:00:00Z"
+          },
+          "emphasis": "normal",
+          "interactive": true
+        }
+      ],
+      "publication": {
+        "status": "published",
+        "version": 3,
+        "publishedAt": "2026-12-13T00:00:00Z",
+        "publishedByRole": "admin",
+        "notes": null
+      }
+    }
+  ]
+}
